@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WINTER STUDIO — Новогоднее портфолио графического дизайнера</title>
+  <title>WINTER STUDIO — Портфолио графического дизайнера</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Onest:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
       --spruce-2: #142f26;
       --surface: rgba(15, 35, 28, 0.78);
       --berry: #b02636;
-      --berry-soft: rgba(176, 38, 54, 0.24);
       --gold: #e5be73;
       --gold-bright: #fff0c7;
       --warm: #ffba49;
+      --ice: #bfe9ff;
       --snow: #f8f4ec;
       --muted: #9eb3a9;
       --line: rgba(229, 190, 115, 0.2);
@@ -79,7 +79,7 @@
     /* === ВЕРХНЯЯ ПАНЕЛЬ + ИНТЕРАКТИВНАЯ ГИРЛЯНДА === */
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 20, 16, 0.86); backdrop-filter: blur(12px);
+      background: rgba(7, 20, 16, 0.88); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
@@ -90,9 +90,9 @@
       display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--gold-bright);
       font-family: "Playfair Display", serif; font-size: 20px; font-weight: 700; letter-spacing: 0.06em;
     }
-    .nav-links { display: flex; gap: 18px; }
+    .nav-links { display: flex; gap: 16px; }
     .nav-links a {
-      text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 500;
+      text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 500;
       letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--gold-bright); }
@@ -118,9 +118,7 @@
       transition: opacity 0.35s ease;
     }
     .garland-strip.off { opacity: 0.15; }
-    .garland-wire {
-      position: absolute; top: 0; left: 0; width: 100%; height: 22px; pointer-events: none;
-    }
+    .garland-wire { position: absolute; top: 0; left: 0; width: 100%; height: 22px; pointer-events: none; }
     .bulb {
       position: relative; width: 10px; height: 15px; border-radius: 50% 50% 45% 45%;
       margin-top: var(--drop, 8px); cursor: pointer; pointer-events: auto;
@@ -130,16 +128,10 @@
       animation-delay: var(--dl, 0s);
       transition: transform 0.2s, background 0.3s;
     }
-    .bulb::before {
-      content: ""; position: absolute; top: -4px; left: 2px; width: 6px; height: 5px;
-      background: #233b32; border-radius: 2px 2px 0 0;
-    }
+    .bulb::before { content: ""; position: absolute; top: -4px; left: 2px; width: 6px; height: 5px; background: #233b32; border-radius: 2px 2px 0 0; }
     .bulb:hover { transform: scale(1.35); }
     .garland-strip.off .bulb { animation: none; box-shadow: none; background: #2c443b; }
-    @keyframes bulbTwinkle {
-      0% { opacity: 0.55; filter: brightness(0.85); }
-      100% { opacity: 1; filter: brightness(1.2); }
-    }
+    @keyframes bulbTwinkle { 0% { opacity: 0.55; filter: brightness(0.85); } 100% { opacity: 1; filter: brightness(1.2); } }
 
     /* === ГЛАВНЫЙ ЭКРАН + ИНТЕРАКТИВНАЯ ЁЛКА === */
     .hero { padding: 34px 0 58px; }
@@ -165,8 +157,15 @@
       font-weight: 700; line-height: 1.04; margin-bottom: 18px; color: var(--snow);
     }
     h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
-    .hero-lead { font-size: 15px; font-weight: 300; color: var(--muted); max-width: 500px; margin-bottom: 28px; }
+    .hero-lead { font-size: 15px; font-weight: 300; color: var(--muted); max-width: 510px; margin-bottom: 24px; }
     .hero-lead b { color: var(--snow); font-weight: 600; }
+
+    .hero-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .tool-tag {
+      padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(7, 20, 16, 0.55); font-family: "JetBrains Mono", monospace;
+      font-size: 10px; color: var(--gold-bright); letter-spacing: 0.08em;
+    }
 
     .btn {
       display: inline-flex; align-items: center; gap: 10px; padding: 13px 25px; border-radius: 999px;
@@ -179,7 +178,7 @@
     .btn-ghost { border-color: var(--line-strong); background: rgba(13, 33, 27, 0.55); color: var(--snow); }
     .btn-ghost:hover { background: rgba(229, 190, 115, 0.18); border-color: var(--gold-bright); color: var(--gold-bright); }
 
-    /* Интерактивная новогодняя ёлка в шапке */
+    /* Интерактивная новогодняя ёлка */
     .tree-shrine { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .tree-arch {
       position: relative; width: 310px; height: 356px; border-radius: 155px 155px 24px 24px;
@@ -193,15 +192,9 @@
     .tree-bauble { cursor: pointer; transition: filter 0.25s, transform 0.25s; transform-box: fill-box; transform-origin: center; }
     .tree-bauble:hover { transform: scale(1.22); }
     .tree-arch.lit .tree-star { filter: drop-shadow(0 0 14px #fff0c7); }
-    .tree-arch.lit .tree-light { opacity: 1; }
-    .tree-light { opacity: 0.55; transition: opacity 0.35s; animation: bulbTwinkle 2.4s ease-in-out infinite alternate; }
+    .tree-light { opacity: 0.65; animation: bulbTwinkle 2.4s ease-in-out infinite alternate; }
+    .tree-note { font-family: "Playfair Display", serif; font-style: italic; font-size: 16px; color: var(--gold-bright); text-align: center; min-height: 24px; max-width: 330px; }
 
-    .tree-note {
-      font-family: "Playfair Display", serif; font-style: italic; font-size: 16px;
-      color: var(--gold-bright); text-align: center; min-height: 24px; max-width: 330px;
-    }
-
-    /* Тонкий разделитель */
     .xmas-divider {
       display: flex; align-items: center; justify-content: center; gap: 14px;
       max-width: 280px; margin: 4px auto; color: var(--gold); font-size: 12px; opacity: 0.72;
@@ -209,7 +202,7 @@
     .xmas-divider::before, .xmas-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
     /* === СЕКЦИИ === */
-    section { padding: 68px 0; position: relative; }
+    section { padding: 66px 0; position: relative; }
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -229,14 +222,8 @@
       margin-bottom: 18px; font-family: "JetBrains Mono", monospace; font-size: 10px;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-bright);
     }
-    .prepress-pill {
-      padding: 4px 10px; border-radius: 6px; background: rgba(229, 190, 115, 0.1);
-      border: 1px solid rgba(229, 190, 115, 0.3);
-    }
-    .terms-inline-link {
-      background: none; border: none; border-bottom: 1px dashed var(--gold);
-      color: var(--gold); font: inherit; cursor: pointer; padding-bottom: 1px; transition: color 0.2s;
-    }
+    .prepress-pill { padding: 4px 10px; border-radius: 6px; background: rgba(229, 190, 115, 0.1); border: 1px solid rgba(229, 190, 115, 0.3); }
+    .terms-inline-link { background: none; border: none; border-bottom: 1px dashed var(--gold); color: var(--gold); font: inherit; cursor: pointer; padding-bottom: 1px; transition: color 0.2s; }
     .terms-inline-link:hover { color: #fff; border-bottom-color: #fff; }
 
     .velvet-panel {
@@ -343,10 +330,9 @@
     }
     .has-img .zoom-badge { display: flex; }
 
-    /* === 03. ЛИСТОВКИ (ПЕРВЫМИ!) И УЗКИЕ ЕВРОБУКЛЕТЫ DL (2 И 3 СЛОЖЕНИЯ) === */
+    /* === 03. ЕВРОБУКЛЕТЫ DL (3 СЛОЖЕНИЯ ПО УМОЛЧАНИЮ) + 2 СЛОЖЕНИЯ + ЛИСТОВКИ === */
     .print-stage { min-height: 344px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
 
-    /* Колода листовок (активна по умолчанию) */
     .leaflets-deck { display: none; position: relative; width: 100%; max-width: 486px; height: 292px; align-items: center; justify-content: center; }
     .leaflets-deck.active { display: flex; }
     .leaflet-card {
@@ -365,31 +351,22 @@
     .leaflet-card[data-pos="1"]:hover { transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.03); border-color: var(--warm); }
     .leaflet-card[data-pos="2"]:hover { transform: translate3d(128px, 0, 0) rotate(5deg) scale(0.92); opacity: 0.96; }
 
-    /* Настоящие узкие евробуклеты DL (99×210 мм на полосу = вытянутая вертикаль ~1:2.1) */
+    /* Узкие евробуклеты DL (99×210 мм на полосу) */
     .dl-scene {
       display: none; width: 100%; height: 292px; perspective: 1450px;
       align-items: center; justify-content: center; cursor: pointer;
     }
     .dl-scene.active { display: flex; }
-    .dl-wrap {
-      display: flex; height: 266px; transform-style: preserve-3d;
-      /* 3 узкие полосы по ~124px = 372px (точная пропорция А4 -> DL 99×210) */
-      width: 372px; transition: width 0.4s ease;
-    }
-    .dl-scene.mode-bifold .dl-wrap {
-      /* 2 узкие полосы по ~126px = 252px (точная пропорция 198×210 -> DL) */
-      width: 252px;
-    }
+    .dl-wrap { display: flex; height: 266px; transform-style: preserve-3d; width: 372px; transition: width 0.4s ease; }
+    .dl-scene.mode-bifold .dl-wrap { width: 252px; }
     .dl-panel {
       position: relative; flex: 1; height: 100%;
       background: linear-gradient(155deg, #16362b, #0a1b15);
       border: 1px solid var(--line-strong); padding: 16px 12px;
       display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
-      background-repeat: no-repeat; overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.68);
+      background-repeat: no-repeat; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.68);
     }
-    /* Разметка для 3 сложений (3 полосы) */
     .dl-scene.mode-trifold .dl-panel { background-size: 300% 100%; }
     .dl-scene.mode-trifold .p-left { transform-origin: right center; border-radius: 8px 0 0 8px; background-position: 0% 50%; }
     .dl-scene.mode-trifold .p-mid { z-index: 2; background-position: 50% 50%; }
@@ -399,7 +376,6 @@
     .dl-scene.mode-trifold.folded:hover .p-left { transform: rotateY(22deg); filter: brightness(0.95); }
     .dl-scene.mode-trifold.folded:hover .p-right { transform: rotateY(-24deg); filter: brightness(0.92); }
 
-    /* Разметка для 2 сложений (2 узкие полосы, 1 сгиб по центру) */
     .dl-scene.mode-bifold .p-right { display: none; }
     .dl-scene.mode-bifold .dl-panel { background-size: 200% 100%; }
     .dl-scene.mode-bifold .p-left { transform-origin: right center; border-radius: 8px 0 0 8px; background-position: 0% 50%; }
@@ -455,66 +431,63 @@
       display: flex; align-items: center; justify-content: center; font-size: 13px;
     }
 
-    /* === 05. ПРОЧЕЕ РАЗНОЕ: НА ЕЛОВОЙ ВЕТКЕ НА ВЕРЁВОЧКАХ (ДЁРГАЮТСЯ И КАЧАЮТСЯ) === */
+    /* === 05. ПРОЧЕЕ РАЗНОЕ: ЛЕДЯНАЯ ВИТРИНА СО СКОЛЬЖЕНИЕМ === */
     .misc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
-    .branch-stage {
-      position: relative; width: 100%; min-height: 410px; margin-bottom: 26px;
-      border-radius: 20px; border: 1px solid var(--line);
-      background: radial-gradient(ellipse 80% 60% at 50% 10%, rgba(255, 186, 73, 0.08), rgba(6, 17, 13, 0.72));
-      overflow: hidden; padding-top: 56px;
+    .ice-rink {
+      position: relative; width: 100%; padding: 34px 0 38px; margin-bottom: 24px;
+      border-radius: 20px; border: 1px solid rgba(191, 233, 255, 0.24);
+      background:
+        radial-gradient(ellipse 85% 40% at 50% 96%, rgba(191, 233, 255, 0.14), transparent 70%),
+        linear-gradient(180deg, rgba(8, 22, 18, 0.55) 0%, rgba(12, 34, 30, 0.78) 100%);
+      overflow: hidden; cursor: grab; user-select: none; touch-action: pan-y;
     }
-    /* Еловая ветка с шишками/ягодами и огоньками сверху */
-    .pine-branch-svg {
-      position: absolute; top: -4px; left: -1%; width: 102%; height: 92px;
-      z-index: 8; pointer-events: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.65));
+    .ice-rink.dragging { cursor: grabbing; }
+    /* Тонкая ледяная линия скольжения внизу */
+    .ice-rink::after {
+      content: ""; position: absolute; left: 24px; right: 24px; bottom: 16px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(191, 233, 255, 0.45), rgba(255, 240, 199, 0.5), rgba(191, 233, 255, 0.45), transparent);
+      pointer-events: none;
     }
+    .ice-belt {
+      display: flex; gap: 22px; padding: 0 36px; width: max-content;
+      will-change: transform;
+    }
+    .ice-card {
+      position: relative; width: 228px; flex-shrink: 0; border-radius: 16px; overflow: hidden;
+      background: linear-gradient(155deg, rgba(22, 54, 43, 0.94), rgba(9, 24, 19, 0.96));
+      border: 1px solid rgba(191, 233, 255, 0.28);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.62), 0 10px 24px rgba(191, 233, 255, 0.06);
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s ease;
+    }
+    .ice-card:hover {
+      border-color: var(--gold-bright);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72), 0 0 24px rgba(255, 240, 199, 0.16);
+      transform: translateY(-7px);
+    }
+    /* Ледяной блик по диагонали при наведении */
+    .ice-card::before {
+      content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.16) 50%, transparent 75%);
+      transform: translateX(-120%); transition: transform 0.65s ease;
+    }
+    .ice-card:hover::before { transform: translateX(120%); }
 
-    .ornaments-row {
-      position: relative; z-index: 4; display: flex; justify-content: space-around; align-items: flex-start;
-      padding: 0 18px 26px; gap: 10px;
-    }
-    .ornament-hang {
-      position: relative; display: flex; flex-direction: column; align-items: center;
-      transform-origin: top center; will-change: transform;
-      cursor: grab; user-select: none; touch-action: none;
-    }
-    .ornament-hang.tugging { cursor: grabbing; z-index: 20; }
-
-    /* Золотая верёвочка и петелька */
-    .ornament-string {
-      width: 1.6px; height: var(--len, 62px);
-      background: linear-gradient(180deg, rgba(229,190,115,0.45), var(--gold-bright));
-      position: relative; transition: height 0.06s linear;
-    }
-    .ornament-cap {
-      width: 24px; height: 10px; border-radius: 4px 4px 1px 1px;
-      background: linear-gradient(90deg, #a77c33, var(--gold-bright), #a77c33);
-      border: 1px solid rgba(255,240,199,0.5); margin-bottom: -2px; z-index: 2;
-      position: relative;
-    }
-    .ornament-cap::before {
-      content: ""; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-      width: 8px; height: 6px; border: 1.5px solid var(--gold-bright); border-radius: 50%;
-    }
-
-    .ornament-card {
-      width: 158px; border-radius: 12px; overflow: hidden;
-      background: linear-gradient(155deg, #16372c, #0a1b15);
-      border: 1px solid var(--line-strong); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7);
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-    .ornament-hang:hover .ornament-card { border-color: var(--warm); box-shadow: 0 22px 44px rgba(255, 186, 73, 0.2); }
-    .ornament-thumb {
-      position: relative; width: 100%; height: 112px; background: #0d241d;
+    .ice-thumb {
+      position: relative; width: 100%; height: 158px; background: #0c221b;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .ornament-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .ornament-ph { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.12em; }
-    .ornament-body { padding: 10px 11px; text-align: center; }
-    .ornament-cat { font-family: "JetBrains Mono", monospace; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); }
-    .ornament-title { font-family: "Playfair Display", serif; font-size: 15px; font-weight: 700; line-height: 1.2; margin-top: 2px; }
+    .ice-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ice-ph { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
+    .ice-tag {
+      position: absolute; top: 10px; left: 10px; z-index: 3; padding: 3px 9px; border-radius: 999px;
+      background: rgba(7, 20, 16, 0.78); border: 1px solid rgba(229, 190, 115, 0.4);
+      font-family: "JetBrains Mono", monospace; font-size: 8.5px; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--gold-bright); backdrop-filter: blur(4px);
+    }
+    .ice-body { padding: 14px 16px; }
+    .ice-title { font-family: "Playfair Display", serif; font-size: 18px; font-weight: 700; color: var(--snow); }
+    .ice-sub { font-size: 12px; color: var(--muted); font-weight: 300; margin-top: 2px; }
 
-    /* Плашка про другие задачи */
     .other-tasks-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
       padding: 14px 18px; border-radius: 12px; margin-bottom: 20px;
@@ -527,6 +500,55 @@
     .wide-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; border-top: none; }
     .wide-price-grid .price-item { flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 12px; border-left-width: 2.5px; }
     .wide-price-grid .price-item.selected { border-color: var(--gold-bright); }
+
+    /* === 06. ОБРАЗОВАНИЕ И ОПЫТ === */
+    .resume-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack-pill {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: rgba(229, 190, 115, 0.1); font-family: "JetBrains Mono", monospace;
+      font-size: 10px; font-weight: 600; color: var(--gold-bright); letter-spacing: 0.08em;
+    }
+
+    .resume-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 38px; align-items: start; }
+    .resume-col-title {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--line); font-family: "Playfair Display", serif;
+      font-size: 22px; font-weight: 700; color: var(--gold-bright);
+    }
+    .timeline { position: relative; padding-left: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px;
+      background: linear-gradient(180deg, var(--gold), rgba(229, 190, 115, 0.15));
+    }
+    .tl-item {
+      position: relative; padding: 14px 16px; border-radius: 14px;
+      background: rgba(7, 20, 16, 0.52); border: 1px solid var(--line);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .tl-item:hover { border-color: var(--gold); transform: translateX(4px); }
+    .tl-item::before {
+      content: ""; position: absolute; left: -21px; top: 20px; width: 9px; height: 9px;
+      border-radius: 50%; background: var(--gold-bright);
+      border: 2px solid var(--spruce); box-shadow: 0 0 10px rgba(255, 240, 199, 0.55);
+    }
+    .tl-item.highlight { background: rgba(176, 38, 54, 0.14); border-color: rgba(229, 190, 115, 0.36); }
+    .tl-year {
+      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 10px;
+      font-weight: 600; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 4px;
+    }
+    .tl-role { font-size: 15px; font-weight: 600; color: var(--snow); line-height: 1.3; }
+    .tl-place { font-size: 13px; color: var(--gold-bright); opacity: 0.9; margin-top: 2px; }
+    .tl-note { font-size: 12px; color: var(--muted); font-weight: 300; margin-top: 5px; }
+
+    .freelance-banner {
+      margin-top: 22px; padding: 14px 18px; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(229, 190, 115, 0.12), rgba(15, 35, 28, 0.6));
+      border: 1px solid rgba(229, 190, 115, 0.35);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .freelance-banner p { font-size: 13px; color: var(--snow); }
+    .freelance-banner b { color: var(--gold-bright); }
 
     /* === МОДАЛЬНОЕ ОКНО «УСЛОВИЯ РАБОТЫ» === */
     .modal-backdrop {
@@ -551,16 +573,10 @@
     .modal-close:hover { background: var(--berry); border-color: var(--gold-bright); color: #fff; }
     .terms-title { font-family: "Playfair Display", serif; font-size: 30px; font-weight: 700; margin-bottom: 6px; color: var(--gold-bright); }
     .terms-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
-
     .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-    .term-card {
-      background: rgba(7, 20, 16, 0.6); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px;
-    }
+    .term-card { background: rgba(7, 20, 16, 0.6); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; }
     .term-card.full { grid-column: 1 / -1; border-color: rgba(229, 190, 115, 0.38); background: rgba(176, 38, 54, 0.12); }
-    .term-head {
-      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
-    }
+    .term-head { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .term-card p { font-size: 13px; color: var(--snow); font-weight: 300; line-height: 1.55; }
     .term-card p b { font-weight: 600; color: var(--gold-bright); }
 
@@ -585,7 +601,7 @@
     @media (max-width: 980px) {
       .nav-links { display: none; }
       .hero-card, .velvet-panel { padding: 26px 18px; }
-      .hero-grid, .split, .split.rev, .terms-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-grid, .split, .split.rev, .resume-grid, .terms-grid { grid-template-columns: 1fr; gap: 28px; }
       .split.rev .stacks-wrap, .split.rev .vector-stage { order: -1; }
       .tree-arch { width: 264px; height: 310px; }
       .wide-price-grid { grid-template-columns: 1fr; }
@@ -597,9 +613,7 @@
       .leaflet-card[data-pos="0"] { transform: translate3d(-78px, 10px, 0) rotate(-7deg) scale(0.88); }
       .leaflet-card[data-pos="2"] { transform: translate3d(78px, 10px, 0) rotate(7deg) scale(0.88); }
       .compare-box { height: 280px; }
-      .ornaments-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 14px 12px 22px; }
-      .ornament-string { height: 28px !important; }
-      .ornament-card { width: 100%; }
+      .ice-card { width: 196px; }
       .terms-modal { padding: 26px 20px; }
       .festive-hint { left: 12px; bottom: 10px; font-size: 9px; padding: 5px 10px; }
     }
@@ -628,9 +642,10 @@
         <div class="nav-links">
           <a href="#vizitki">Визитки</a>
           <a href="#flyers">Флаеры</a>
-          <a href="#booklets">Листовки</a>
+          <a href="#booklets">Буклеты</a>
           <a href="#vector">Вектор</a>
           <a href="#misc">Разное</a>
+          <a href="#about">Опыт</a>
         </div>
 
         <div class="top-actions">
@@ -657,8 +672,16 @@
               <div class="hero-eyebrow">✦ Зима 2026 / 2027 • Дизайн и допечатная подготовка</div>
               <h1>Тёплый дизайн для <em>холодных</em> зим</h1>
               <p class="hero-lead">
-                Делаю полиграфию и перевожу графику в вектор: <b>чистый CMYK, 300 DPI, точные вылеты и кривые</b>. Вы получаете файл, который сразу и без сюрпризов примет любая типография.
+                Делаю полиграфию, обработку в Photoshop и отрисовку в вектор: <b>чистый CMYK, 300 DPI, точные вылеты и кривые</b>. Отдаю файлы, полностью готовые к типографии.
               </p>
+
+              <div class="hero-tools">
+                <span class="tool-tag">CorelDRAW • CDR</span>
+                <span class="tool-tag">Photoshop • PSD</span>
+                <span class="tool-tag">PDF • EPS • SVG</span>
+                <span class="tool-tag">CMYK • 300 DPI</span>
+              </div>
+
               <div style="display:flex; gap:12px; flex-wrap:wrap;">
                 <a href="#vizitki" class="btn">Смотреть работы ↓</a>
                 <button type="button" class="btn btn-ghost" onclick="openTerms()">📋 Условия работы</button>
@@ -669,36 +692,25 @@
             <div class="tree-shrine">
               <div class="tree-arch lit" id="treeArch" title="Нажми на ёлку или на шарики!">
                 <svg class="tree-svg" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Новогодняя ёлка">
-                  <!-- Ствол и подставка -->
                   <rect x="118" y="256" width="24" height="32" rx="3" fill="#4a2c1d" stroke="#e5be73" stroke-opacity="0.4"/>
                   <ellipse cx="130" cy="292" rx="74" ry="12" fill="rgba(248, 244, 236, 0.14)"/>
-
-                  <!-- Ярусы ели -->
                   <path d="M130 144 L42 260 Q130 274 218 260 Z" fill="#0d3124" stroke="#e5be73" stroke-opacity="0.32" stroke-width="1.2"/>
                   <path d="M130 100 L58 206 Q130 220 202 206 Z" fill="#113d2d" stroke="#e5be73" stroke-opacity="0.36" stroke-width="1.2"/>
                   <path d="M130 56 L78 152 Q130 164 182 152 Z" fill="#164b37" stroke="#e5be73" stroke-opacity="0.42" stroke-width="1.2"/>
-
-                  <!-- Золотые нити гирлянды на ёлке -->
                   <path d="M95 124 Q132 142 172 130" stroke="#e5be73" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
                   <path d="M74 178 Q130 202 188 186" stroke="#e5be73" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
                   <path d="M58 232 Q130 258 202 240" stroke="#e5be73" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
-
-                  <!-- Мерцающие огоньки -->
                   <g class="tree-light" fill="#fff0c7">
                     <circle cx="110" cy="130" r="2.6"/><circle cx="148" cy="134" r="2.4"/><circle cx="128" cy="102" r="2.2"/>
                     <circle cx="94" cy="186" r="2.8"/><circle cx="134" cy="194" r="2.6"/><circle cx="168" cy="190" r="2.5"/>
                     <circle cx="80" cy="240" r="2.8"/><circle cx="124" cy="248" r="3"/><circle cx="176" cy="244" r="2.6"/>
                   </g>
-
-                  <!-- Кликабельные ёлочные шарики -->
                   <circle class="tree-bauble" cx="118" cy="118" r="8" fill="#b02636" stroke="#fff0c7" stroke-width="1.4"/>
                   <circle class="tree-bauble" cx="148" cy="154" r="8.5" fill="#e5be73" stroke="#fff0c7" stroke-width="1.4"/>
                   <circle class="tree-bauble" cx="102" cy="172" r="8.5" fill="#f8f4ec" stroke="#e5be73" stroke-width="1.4"/>
                   <circle class="tree-bauble" cx="132" cy="216" r="9.5" fill="#b02636" stroke="#fff0c7" stroke-width="1.4"/>
                   <circle class="tree-bauble" cx="172" cy="226" r="8.5" fill="#e5be73" stroke="#fff0c7" stroke-width="1.4"/>
                   <circle class="tree-bauble" cx="86" cy="230" r="8.5" fill="#b02636" stroke="#fff0c7" stroke-width="1.4"/>
-
-                  <!-- Звезда на макушке -->
                   <path class="tree-star" d="M130 22 L136 39 L154 39 L140 50 L145 66 L130 56 L115 66 L120 50 L106 39 L124 39 Z" fill="#fff0c7" stroke="#ffba49" stroke-width="1.4"/>
                 </svg>
               </div>
@@ -711,7 +723,7 @@
 
     <div class="xmas-divider" aria-hidden="true">✦</div>
 
-    <!-- === 01. ВИЗИТКИ (БЕЗ ТИСНЕНИЯ, С ИДЕЕЙ С НУЛЯ И МОКАПОМ) === -->
+    <!-- === 01. ВИЗИТКИ === -->
     <section class="reveal" id="vizitki">
       <div class="container">
         <div class="velvet-panel split">
@@ -733,7 +745,7 @@
           <div class="price-scope">
             <div class="sec-tag">✦ 01 / Полиграфия</div>
             <h2>Визитки</h2>
-            <p class="sec-desc">Чистая сетка, акценты и точный цвет в печати. Отдаю макеты в CMYK, 300 DPI, с вылетами и шрифтами в кривых.</p>
+            <p class="sec-desc">Чистая сетка, акценты и точный цвет в печати. Отдаю макеты в CMYK, 300 DPI, с вылетами и шрифтами в кривых (CDR / PDF / PSD).</p>
             <div class="prepress-note">
               <span class="prepress-pill">Только дизайн и допечатка • BYN</span>
               <button type="button" class="terms-inline-link" onclick="openTerms()">Условия работы →</button>
@@ -844,44 +856,44 @@
 
     <div class="xmas-divider" aria-hidden="true">✦</div>
 
-    <!-- === 03. ЛИСТОВКИ (ПЕРВЫМИ!) И ЕВРОБУКЛЕТЫ DL (2 И 3 СЛОЖЕНИЯ) === -->
+    <!-- === 03. ЕВРОБУКЛЕТЫ DL (3 СЛОЖЕНИЯ ПО УМОЛЧАНИЮ) И ЛИСТОВКИ === -->
     <section class="reveal" id="booklets">
       <div class="container">
         <div class="velvet-panel split">
           <div class="print-stage">
-            <!-- 1. Листовки (открыты по умолчанию) -->
-            <div class="leaflets-deck active" id="leafletsDeck">
+            <!-- 1. Узкий евробуклет DL: по умолчанию сразу открыт в 3 сложения! -->
+            <div class="dl-scene mode-trifold folded active" id="dlScene" title="Клик — развернуть или сложить буклет">
+              <div class="dl-wrap" id="dlWrap">
+                <div class="dl-panel p-left"><div class="tri-ph"><span class="tri-num" id="dlNum1">97×210 DL</span><div class="tri-heading" id="dlHead1">DL 3x • Клапан</div></div><div class="tri-ph tri-lines"><span style="width:85%"></span><span style="width:65%"></span><span style="width:74%"></span></div></div>
+                <div class="dl-panel p-mid"><div class="tri-ph"><span class="tri-num" id="dlNum2">100×210 DL</span><div class="tri-heading" id="dlHead2">DL 3x • Центр</div></div><div class="tri-ph tri-lines"><span style="width:90%"></span><span style="width:72%"></span><span style="width:58%"></span></div></div>
+                <div class="dl-panel p-right"><div class="tri-ph"><span class="tri-num" id="dlNum3">100×210 DL</span><div class="tri-heading" id="dlHead3">DL 3x • Обложка</div></div><div class="tri-ph tri-lines"><span style="width:72%"></span><span style="width:86%"></span><span style="width:52%"></span></div></div>
+              </div>
+            </div>
+
+            <!-- 2. Колода листовок А5/А4 -->
+            <div class="leaflets-deck" id="leafletsDeck">
               <div class="leaflet-card" data-pos="0"><div class="ph-top"><span>A5</span><span>✦</span></div><div class="ph-title">Листовка 01</div><img src="listovka1.jpg" alt="Листовка 1" onerror="this.remove()"></div>
               <div class="leaflet-card" data-pos="1"><div class="ph-top"><span>A4</span><span>✦</span></div><div class="ph-title">Листовка 02</div><img src="listovka2.jpg" alt="Листовка 2" onerror="this.remove()"></div>
               <div class="leaflet-card" data-pos="2"><div class="ph-top"><span>A5</span><span>✦</span></div><div class="ph-title">Листовка 03</div><img src="listovka3.jpg" alt="Листовка 3" onerror="this.remove()"></div>
             </div>
 
-            <!-- 2. Узкий евробуклет DL (переключается между 2 сложениями и 3 сложениями) -->
-            <div class="dl-scene mode-bifold folded" id="dlScene" title="Клик — развернуть или сложить буклет">
-              <div class="dl-wrap" id="dlWrap">
-                <div class="dl-panel p-left"><div class="tri-ph"><span class="tri-num" id="dlNum1">99×210 DL</span><div class="tri-heading" id="dlHead1">Левая полоса</div></div><div class="tri-ph tri-lines"><span style="width:85%"></span><span style="width:65%"></span><span style="width:74%"></span></div></div>
-                <div class="dl-panel p-mid"><div class="tri-ph"><span class="tri-num" id="dlNum2">99×210 DL</span><div class="tri-heading" id="dlHead2">Обложка</div></div><div class="tri-ph tri-lines"><span style="width:90%"></span><span style="width:72%"></span><span style="width:58%"></span></div></div>
-                <div class="dl-panel p-right"><div class="tri-ph"><span class="tri-num" id="dlNum3">100×210 DL</span><div class="tri-heading" id="dlHead3">Обложка</div></div><div class="tri-ph tri-lines"><span style="width:72%"></span><span style="width:86%"></span><span style="width:52%"></span></div></div>
-              </div>
-            </div>
-
             <div class="stage-controls">
-              <button type="button" class="mini-btn active" id="tabLeaflet" onclick="switchPrintView('leaflet')">Листовки А5/А4</button>
+              <button type="button" class="mini-btn active" id="tabTrifold" onclick="switchPrintView('trifold')">DL • 3 сложения</button>
               <button type="button" class="mini-btn" id="tabBifold" onclick="switchPrintView('bifold')">DL • 2 сложения</button>
-              <button type="button" class="mini-btn" id="tabTrifold" onclick="switchPrintView('trifold')">DL • 3 сложения</button>
-              <button type="button" class="mini-btn" id="foldToggleBtn" style="display:none" onclick="toggleFold()">Развернуть</button>
-              <button type="button" class="circle-btn" id="nextBookletBtn" style="display:none" onclick="cycleBooklet()" title="Другой буклет">↻</button>
+              <button type="button" class="mini-btn" id="tabLeaflet" onclick="switchPrintView('leaflet')">Листовки А5/А4</button>
+              <button type="button" class="mini-btn" id="foldToggleBtn" onclick="toggleFold()">Развернуть</button>
+              <button type="button" class="circle-btn" id="nextBookletBtn" onclick="cycleBooklet()" title="Другой буклет">↻</button>
             </div>
           </div>
 
           <div class="price-scope">
-            <div class="sec-tag">✦ 03 / Листовки и евроформат DL</div>
+            <div class="sec-tag">✦ 03 / Евробуклеты DL и листовки</div>
             <h2>Листовки <em>&amp;</em> евробуклеты</h2>
             <p class="sec-desc">От простых акционных листовок до узких евробуклетов формата DL (99×210 мм в сложенном виде) — точно рассчитываю ширину каждой полосы под фальцовку.</p>
             <div class="prepress-note"><span class="prepress-pill">Только дизайн и допечатка • BYN</span></div>
 
             <div class="price-list">
-              <div class="price-item selected" data-name="Листовка А6 / А5" data-price="55">
+              <div class="price-item" data-name="Листовка А6 / А5" data-price="55">
                 <div><div class="price-name">Листовка А6 / А5</div><div class="price-note">1 сторона от 55 BYN, 2 стороны от 75 BYN</div></div>
                 <div class="price-val">от 55<span>BYN</span></div>
               </div>
@@ -893,14 +905,14 @@
                 <div><div class="price-name">Евробуклет DL (2 сложения)</div><div class="price-note">Узкий формат 99×210 мм, 1 сгиб, 4 полосы + разметка</div></div>
                 <div class="price-val">от 95<span>BYN</span></div>
               </div>
-              <div class="price-item" data-name="Евробуклет DL в 3 сложения (2 фальца, 6 узких полос)" data-price="120">
+              <div class="price-item selected" data-name="Евробуклет DL в 3 сложения (2 фальца, 6 узких полос)" data-price="120">
                 <div><div class="price-name">Евробуклет DL (3 сложения)</div><div class="price-note">А4 → 99×210 мм, 2 фальца, 6 полос + разметка биговки</div></div>
                 <div class="price-val">от 120<span>BYN</span></div>
               </div>
             </div>
 
             <div class="order-bar">
-              <div><div class="order-lbl">Ориентировочно</div><div class="order-sum">от 55 <span>BYN</span></div></div>
+              <div><div class="order-lbl">Ориентировочно</div><div class="order-sum">от 120 <span>BYN</span></div></div>
               <a class="btn order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать макет</a>
             </div>
           </div>
@@ -910,15 +922,15 @@
 
     <div class="xmas-divider" aria-hidden="true">✦</div>
 
-    <!-- === 04. ОТРИСОВКА В ВЕКТОР === -->
+    <!-- === 04. ОТРИСОВКА В ВЕКТОР (БЕЗ AI, С УПОМИНАНИЕМ CDR И PSD) === -->
     <section class="reveal" id="vector">
       <div class="container">
         <div class="velvet-panel split rev">
           <div class="price-scope">
-            <div class="sec-tag">✦ 04 / Векторизация</div>
+            <div class="sec-tag">✦ 04 / Векторизация и ретушь</div>
             <h2>Отрисовка <em>в вектор</em></h2>
-            <p class="sec-desc">Перевожу размытые картинки, старые логотипы, сканы и фото с телефона в чистый масштабируемый вектор вручную — без кривой автотрассировки.</p>
-            <div class="prepress-note"><span class="prepress-pill">CDR • AI • EPS • SVG • PDF под печать, плоттер и лазер</span></div>
+            <p class="sec-desc">Перевожу размытые картинки, старые логотипы, сканы и фото с телефона в чистый масштабируемый вектор вручную в CorelDRAW — без кривой автотрассировки. Растровую подготовку и ретушь делаю в Photoshop (PSD).</p>
+            <div class="prepress-note"><span class="prepress-pill">Вектор: CDR • EPS • SVG • PDF  |  Растр: PSD</span></div>
 
             <div class="price-list">
               <div class="price-item" data-name="Векторизация простая" data-price="25">
@@ -968,74 +980,37 @@
 
     <div class="xmas-divider" aria-hidden="true">✦</div>
 
-    <!-- === 05. ПРОЧЕЕ РАЗНОЕ (НА ЕЛОВОЙ ВЕТКЕ НА ВЕРЁВОЧКАХ) === -->
+    <!-- === 05. ПРОЧЕЕ РАЗНОЕ (ЛЕДЯНАЯ ВИТРИНА СО СКОЛЬЖЕНИЕМ) === -->
     <section class="reveal" id="misc">
       <div class="container">
         <div class="velvet-panel">
           <div class="misc-head">
             <div>
-              <div class="sec-tag">✦ 05 / На еловой ветке</div>
+              <div class="sec-tag">✦ 05 / Ледяная витрина</div>
               <h2>Прочее <em>разное</em></h2>
-              <p class="sec-desc" style="margin-bottom:0; max-width:580px;">Календарики, открытки, сертификаты, стикерпаки и приятные мелочи. Потяните любую карточку мышкой за верёвочку — она закачается!</p>
+              <p class="sec-desc" style="margin-bottom:0; max-width:580px;">Календарики, открытки, сертификаты, стикерпаки и приятные мелочи. Смахните ленту мышкой или пальцем — карточки скользят с инерцией, как по льду.</p>
             </div>
-            <button type="button" class="mini-btn" onclick="swingAllOrnaments()">🌬️ Качнуть ветку</button>
-          </div>
-
-          <div class="branch-stage" id="branchStage">
-            <!-- Еловая ветка с иголками, красными ягодами и тёплыми огоньками -->
-            <svg class="pine-branch-svg" viewBox="0 0 1100 92" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Хвойная тень и пушистая зелень -->
-              <path d="M-10 24 Q140 52 290 30 T590 36 T880 28 T1110 32 L1110 0 L-10 0 Z" fill="#0c2d21"/>
-              <path d="M-10 18 Q130 42 280 22 T570 28 T860 20 T1110 24" stroke="#18513c" stroke-width="26" stroke-linecap="round" stroke-dasharray="6 9"/>
-              <path d="M-10 24 Q150 48 300 28 T600 34 T900 26 T1110 28" stroke="#103d2c" stroke-width="18" stroke-linecap="round" stroke-dasharray="4 7"/>
-              <!-- Ветка-ствол -->
-              <path d="M-10 22 Q140 44 290 26 T590 30 T880 24 T1110 26" stroke="#472b1b" stroke-width="5" stroke-linecap="round"/>
-              <!-- Золотая нить на ветке -->
-              <path d="M0 24 Q140 48 290 28 T590 34 T880 26 T1100 28" stroke="#e5be73" stroke-width="1.3" stroke-dasharray="4 5" opacity="0.75"/>
-              <!-- Ягоды и тёплые огоньки -->
-              <g fill="#b02636">
-                <circle cx="115" cy="36" r="4.5"/><circle cx="123" cy="40" r="3.8"/><circle cx="118" cy="44" r="3.5"/>
-                <circle cx="435" cy="30" r="4.5"/><circle cx="443" cy="34" r="3.8"/>
-                <circle cx="760" cy="32" r="4.5"/><circle cx="768" cy="36" r="3.8"/><circle cx="762" cy="40" r="3.5"/>
-                <circle cx="990" cy="30" r="4.5"/><circle cx="998" cy="34" r="3.8"/>
-              </g>
-              <g fill="#fff0c7">
-                <circle cx="62" cy="30" r="3"/><circle cx="218" cy="36" r="3.2"/><circle cx="356" cy="28" r="2.8"/>
-                <circle cx="534" cy="34" r="3.2"/><circle cx="672" cy="28" r="3"/><circle cx="848" cy="30" r="3.2"/><circle cx="1044" cy="28" r="3"/>
-              </g>
-            </svg>
-
-            <div class="ornaments-row" id="ornamentsRow">
-              <div class="ornament-hang" style="--len:46px">
-                <div class="ornament-string"></div><div class="ornament-cap"></div>
-                <div class="ornament-card"><div class="ornament-thumb"><span class="ornament-ph">70×100</span><img src="misc1.jpg" alt="Календарик" onerror="this.remove()"></div><div class="ornament-body"><div class="ornament-cat">Календарик</div><div class="ornament-title">Карманный 2027</div></div></div>
-              </div>
-              <div class="ornament-hang" style="--len:86px">
-                <div class="ornament-string"></div><div class="ornament-cap"></div>
-                <div class="ornament-card"><div class="ornament-thumb"><span class="ornament-ph">Открытка</span><img src="misc2.jpg" alt="Открытка" onerror="this.remove()"></div><div class="ornament-body"><div class="ornament-cat">Праздник</div><div class="ornament-title">Открытка 4+4</div></div></div>
-              </div>
-              <div class="ornament-hang" style="--len:54px">
-                <div class="ornament-string"></div><div class="ornament-cap"></div>
-                <div class="ornament-card"><div class="ornament-thumb"><span class="ornament-ph">Сертификат</span><img src="misc3.jpg" alt="Сертификат" onerror="this.remove()"></div><div class="ornament-body"><div class="ornament-cat">Подарок</div><div class="ornament-title">Сертификат</div></div></div>
-              </div>
-              <div class="ornament-hang" style="--len:92px">
-                <div class="ornament-string"></div><div class="ornament-cap"></div>
-                <div class="ornament-card"><div class="ornament-thumb"><span class="ornament-ph">Домик</span><img src="misc4.jpg" alt="Календарь-домик" onerror="this.remove()"></div><div class="ornament-body"><div class="ornament-cat">Настольный</div><div class="ornament-title">Календарь-домик</div></div></div>
-              </div>
-              <div class="ornament-hang" style="--len:48px">
-                <div class="ornament-string"></div><div class="ornament-cap"></div>
-                <div class="ornament-card"><div class="ornament-thumb"><span class="ornament-ph">Стикеры</span><img src="misc5.jpg" alt="Стикерпак" onerror="this.remove()"></div><div class="ornament-body"><div class="ornament-cat">Контур реза</div><div class="ornament-title">Стикерпак</div></div></div>
-              </div>
-              <div class="ornament-hang" style="--len:78px">
-                <div class="ornament-string"></div><div class="ornament-cap"></div>
-                <div class="ornament-card"><div class="ornament-thumb"><span class="ornament-ph">Приглашение</span><img src="misc6.jpg" alt="Приглашение" onerror="this.remove()"></div><div class="ornament-body"><div class="ornament-cat">Событие</div><div class="ornament-title">Приглашение</div></div></div>
-              </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="circle-btn" onclick="glideIce(240)" aria-label="Влево">←</button>
+              <button type="button" class="mini-btn" onclick="glideIce(-420)">❄ Прокатить по льду</button>
+              <button type="button" class="circle-btn" onclick="glideIce(-240)" aria-label="Вправо">→</button>
             </div>
           </div>
 
-          <!-- Отдельная заметная плашка про нестандартные задачи -->
+          <div class="ice-rink" id="iceRink">
+            <div class="ice-belt" id="iceBelt">
+              <div class="ice-card"><div class="ice-thumb"><span class="ice-tag">Календарик</span><span class="ice-ph">70×100 мм</span><img src="misc1.jpg" alt="Карманный календарь" onerror="this.remove()"></div><div class="ice-body"><div class="ice-title">Карманный 2027</div><div class="ice-sub">Двусторонний макет, сетка</div></div></div>
+              <div class="ice-card"><div class="ice-thumb"><span class="ice-tag">Праздник</span><span class="ice-ph">Открытка</span><img src="misc2.jpg" alt="Открытка" onerror="this.remove()"></div><div class="ice-body"><div class="ice-title">Открытка 4+4</div><div class="ice-sub">Поздравительная полиграфия</div></div></div>
+              <div class="ice-card"><div class="ice-thumb"><span class="ice-tag">Подарок</span><span class="ice-ph">Сертификат</span><img src="misc3.jpg" alt="Сертификат" onerror="this.remove()"></div><div class="ice-body"><div class="ice-title">Сертификат</div><div class="ice-sub">Дизайн + подготовка к печати</div></div></div>
+              <div class="ice-card"><div class="ice-thumb"><span class="ice-tag">Настольный</span><span class="ice-ph">Домик</span><img src="misc4.jpg" alt="Календарь-домик" onerror="this.remove()"></div><div class="ice-body"><div class="ice-title">Календарь-домик</div><div class="ice-sub">Раскладка под биговку</div></div></div>
+              <div class="ice-card"><div class="ice-thumb"><span class="ice-tag">Контур реза</span><span class="ice-ph">Стикеры</span><img src="misc5.jpg" alt="Стикерпак" onerror="this.remove()"></div><div class="ice-body"><div class="ice-title">Стикерпак</div><div class="ice-sub">Макет + векторный контур</div></div></div>
+              <div class="ice-card"><div class="ice-thumb"><span class="ice-tag">Событие</span><span class="ice-ph">Приглашение</span><img src="misc6.jpg" alt="Приглашение" onerror="this.remove()"></div><div class="ice-body"><div class="ice-title">Приглашение</div><div class="ice-sub">Индивидуальная вёрстка</div></div></div>
+            </div>
+          </div>
+
+          <!-- Плашка про другие задачи -->
           <div class="other-tasks-banner">
-            <p><span>✦ Нужен макет, которого нет в списке?</span> Другие задачи (баннеры, бирки, меню, вывески, упаковка) обсуждаются отдельно — просто напишите идею.</p>
+            <p><span>✦ Нужен макет, которого нет в списке?</span> Другие задачи (баннеры, бирки, меню, вывески, ретушь в PSD, упаковка) обсуждаются отдельно — просто напишите идею.</p>
             <a class="mini-btn active" href="https://t.me/ТВОЙ_НИК" target="_blank" style="text-decoration:none">Спросить в Telegram</a>
           </div>
 
@@ -1064,11 +1039,105 @@
       </div>
     </section>
 
+    <div class="xmas-divider" aria-hidden="true">✦</div>
+
+    <!-- === 06. ОБРАЗОВАНИЕ И ОПЫТ === -->
+    <section class="reveal" id="about">
+      <div class="container">
+        <div class="velvet-panel">
+          <div class="resume-top">
+            <div>
+              <div class="sec-tag">✦ 06 / Профессиональный путь</div>
+              <h2>Образование <em>&amp;</em> опыт</h2>
+            </div>
+            <div class="stack-pills">
+              <span class="stack-pill">Adobe Photoshop (PSD)</span>
+              <span class="stack-pill">CorelDRAW (CDR)</span>
+              <span class="stack-pill">CMYK • Prepress</span>
+              <span class="stack-pill">Векторная графика</span>
+            </div>
+          </div>
+
+          <div class="resume-grid">
+            <!-- Колонка: Образование -->
+            <div>
+              <div class="resume-col-title">🎓 Образование</div>
+              <div class="timeline">
+                <div class="tl-item highlight">
+                  <span class="tl-year">2023 — 2024</span>
+                  <div class="tl-role">Курсы компьютерной графики</div>
+                  <div class="tl-place">Учебный центр «VR-S»</div>
+                  <div class="tl-note">Дополнительное профессиональное обучение и практика в современной компьютерной графике.</div>
+                </div>
+
+                <div class="tl-item">
+                  <span class="tl-year">2020 — 2023 • Высшее</span>
+                  <div class="tl-role">Компьютерная графика и изобразительное искусство</div>
+                  <div class="tl-place">ГрГУ имени Янки Купалы (г. Гродно)</div>
+                  <div class="tl-note">Квалификация: преподаватель компьютерной графики и ИЗО.</div>
+                </div>
+
+                <div class="tl-item">
+                  <span class="tl-year">2015 — 2019 • Среднее специальное</span>
+                  <div class="tl-role">Дизайнер-исполнитель</div>
+                  <div class="tl-place">Могилёвский государственный колледж искусств (МГКИ)</div>
+                  <div class="tl-note">Квалификация: дизайнер-исполнитель, учитель дополнительного образования.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Колонка: Опыт работы -->
+            <div>
+              <div class="resume-col-title">✦ Опыт работы</div>
+              <div class="timeline">
+                <div class="tl-item highlight">
+                  <span class="tl-year">2022 — 2026</span>
+                  <div class="tl-role">Графический дизайнер</div>
+                  <div class="tl-place">Ювелирная мастерская «Linara»</div>
+                  <div class="tl-note">Визуальные материалы, обработка и ретушь в Photoshop (PSD), рекламная и печатная графика.</div>
+                </div>
+
+                <div class="tl-item">
+                  <span class="tl-year">2020 — 2022</span>
+                  <div class="tl-role">Графический дизайнер</div>
+                  <div class="tl-place">Рекламное агентство «InfoSiti»</div>
+                  <div class="tl-note">Разработка рекламных и полиграфических макетов, допечатная подготовка для типографий.</div>
+                </div>
+
+                <div class="tl-item">
+                  <span class="tl-year">2019 — 2020</span>
+                  <div class="tl-role">Учитель дополнительного образования</div>
+                  <div class="tl-place">Центр творчества (г. Чаусы)</div>
+                </div>
+
+                <div class="tl-item">
+                  <span class="tl-year">2018, 2021, 2022</span>
+                  <div class="tl-role">Педагогическая практика</div>
+                  <div class="tl-place">Средняя школа №32, Центр творчества №1</div>
+                </div>
+
+                <div class="tl-item">
+                  <span class="tl-year">2017</span>
+                  <div class="tl-role">Практика в музейном архиве</div>
+                  <div class="tl-place">Работа с архивными фондами и материалами</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="freelance-banner">
+            <p><b>✦ Дополнительно — Фриланс:</b> беру частные и коммерческие заказы на дизайн полиграфии, вёрстку, отрисовку в вектор (CDR) и детальную работу с графикой в Photoshop (PSD).</p>
+            <button type="button" class="mini-btn active" onclick="openTerms()">Как я работаю</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- === ФУТЕР + ССЫЛКА НА УСЛОВИЯ + ВАЙБКОДЕР === -->
     <footer id="contacts">
       <div class="container">
         <div class="velvet-panel">
-          <div class="sec-tag" style="justify-content:center">✦ 06 / На связи с 10:00 до 18:00</div>
+          <div class="sec-tag" style="justify-content:center">✦ 07 / На связи с 10:00 до 18:00</div>
           <h2>Давайте сделаем <em>классный</em> макет</h2>
           <p class="sec-desc" style="max-width:490px; margin:0 auto;">Напишите задачу и сроки — отвечу в рабочее время, подскажу по формату и подготовлю идеальный файл для типографии.</p>
 
@@ -1110,7 +1179,7 @@
 
         <div class="term-card">
           <div class="term-head">03 / Только дизайн и допечатка</div>
-          <p>Я <b>не занимаюсь печатью</b> — создаю дизайн и готовлю технически правильный файл, который вы сразу сможете отдать в типографию (CMYK, 300 DPI, вылеты, кривые).</p>
+          <p>Я <b>не занимаюсь печатью</b> — создаю дизайн и готовлю технически правильный файл, который вы сразу сможете отдать в типографию (CMYK, 300 DPI, вылеты, кривые — CDR, PDF, PSD).</p>
         </div>
 
         <div class="term-card">
@@ -1120,7 +1189,7 @@
 
         <div class="term-card full">
           <div class="term-head">05 / Что такое «круг правок» и сколько он стоит</div>
-          <p><b>1 круг правок</b> — это один собранный список всех ваших замечаний и пожеланий по текущему макету, отправленный за один раз (а не по одной мелкой правке в час). В стоимость работы уже включены <b>2 круга правок бесплатно</b>. Если потребуются дополнительные круги или смена концепции — они оплачиваются отдельно (от 15 BYN за круг, по объёму).</p>
+          <p><b>1 круг правок</b> — это один собранный список всех ваших замечаний и пожеланий по текущему макету, отправленный за один раз (а не по одной мелкой правке в час). В стоимость работы уже включены <b>2 круга правок бесплатно</b>. Дополнительные круги или смена концепции оплачиваются отдельно (от 15 BYN за круг, по объёму).</p>
         </div>
 
         <div class="term-card full" style="background: rgba(229, 190, 115, 0.08);">
@@ -1147,13 +1216,13 @@
     window.closeTerms = () => { termsModal.classList.remove('open'); document.body.style.overflow = ''; };
     window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTerms(); document.getElementById('lightbox').classList.remove('open'); } });
 
-    // === 2. ИНТЕРАКТИВНАЯ ГИРЛЯНДА ПОД ШАПКОЙ ===
+    // === 2. ИНТЕРАКТИВНАЯ ГИРЛЯНДА ===
     (function initGarland() {
       const strip = document.getElementById('garlandStrip');
       const btn = document.getElementById('garlandBtn');
       const warmPalette = ['#ffcf6e', '#ffe9ad', '#ffaa3b', '#ffe199'];
       const multiPalette = ['#ff5964', '#ffcf56', '#38d39f', '#60c3ff', '#ff99cc'];
-      let mode = 0; // 0 = тёплые, 1 = цветные, 2 = выкл
+      let mode = 0;
 
       const count = window.innerWidth < 700 ? 12 : 24;
       const bulbs = [];
@@ -1255,12 +1324,12 @@
     }
     requestAnimationFrame(renderSnow);
 
-    // === 4. ИНТЕРАКТИВНАЯ ЁЛКА В ШАПКЕ ===
+    // === 4. ИНТЕРАКТИВНАЯ ЁЛКА ===
     (function initTree() {
       const arch = document.getElementById('treeArch'), note = document.getElementById('treeNote');
       const notes = [
         'Пусть все макеты уходят в печать с первого раза 🎄',
-        'Шрифты в кривых, вылеты на месте — можно за мандаринами ✨',
+        'Шрифты в кривых, слои в PSD в порядке — можно за мандаринами ✨',
         'CMYK, 300 DPI и капелька новогоднего волшебства',
         '2 круга правок бесплатно и никакой суеты в декабре ✦'
       ];
@@ -1272,7 +1341,7 @@
     })();
 
     // === 5. РОЖДЕСТВЕНСКИЕ ПЕЧАТИ ПО ДВОЙНОМУ КЛИКУ ===
-    const STAMPS = ['✦ С НОВЫМ МАКЕТОМ', '❄ CMYK 2027 • 300 DPI', '🎄 КРИВЫЕ ГОТОВЫ', '✦ ВЫЛЕТЫ 2 ММ ОК', '✨ В ТИПОГРАФИЮ!'];
+    const STAMPS = ['✦ С НОВЫМ МАКЕТОМ', '❄ CMYK 2027 • 300 DPI', '🎄 КРИВЫЕ ГОТОВЫ', '✦ ВЫЛЕТЫ 2 ММ ОК', '✨ PSD & CDR READY'];
     let stIdx = 0;
     function dropXmasStamp(x, y) {
       const el = document.createElement('div');
@@ -1285,7 +1354,7 @@
       setTimeout(() => el.remove(), 7800);
     }
     window.addEventListener('dblclick', e => {
-      if (e.target.closest('button, a, .compare-box, .bc-stage, .card-stack, .ornament-hang, .terms-modal')) return;
+      if (e.target.closest('button, a, .compare-box, .bc-stage, .card-stack, .ice-rink, .terms-modal')) return;
       dropXmasStamp(e.clientX, e.clientY);
     });
     document.getElementById('stampHintBtn').addEventListener('click', () => {
@@ -1348,10 +1417,10 @@
       });
     });
 
-    // === 8. ЛИСТОВКИ (ПЕРВЫМИ) И УЗКИЕ ЕВРОБУКЛЕТЫ DL (2 И 3 СЛОЖЕНИЯ) ===
+    // === 8. ЕВРОБУКЛЕТЫ DL (3 СЛОЖЕНИЯ ПО УМОЛЧАНИЮ) + 2 СЛОЖЕНИЯ + ЛИСТОВКИ ===
     const bifoldFiles = ['buklet-dl1.jpg', 'buklet-dl2.jpg', 'buklet-dl3.jpg'];
     const trifoldFiles = ['buklet1.jpg', 'buklet2.jpg', 'buklet3.jpg'];
-    let curPrintMode = 'leaflet', curBooklet = 0;
+    let curPrintMode = 'trifold', curBooklet = 0;
 
     function loadDlSpread() {
       const wrap = document.getElementById('dlWrap'), panels = wrap.querySelectorAll('.dl-panel');
@@ -1369,6 +1438,7 @@
       };
       testImg.src = files[curBooklet];
     }
+    loadDlSpread();
 
     window.switchPrintView = mode => {
       curPrintMode = mode;
@@ -1379,9 +1449,9 @@
       dlScene.classList.toggle('mode-bifold', mode === 'bifold');
       dlScene.classList.toggle('mode-trifold', mode === 'trifold');
 
-      document.getElementById('tabLeaflet').classList.toggle('active', mode === 'leaflet');
-      document.getElementById('tabBifold').classList.toggle('active', mode === 'bifold');
       document.getElementById('tabTrifold').classList.toggle('active', mode === 'trifold');
+      document.getElementById('tabBifold').classList.toggle('active', mode === 'bifold');
+      document.getElementById('tabLeaflet').classList.toggle('active', mode === 'leaflet');
       document.getElementById('foldToggleBtn').style.display = isLeaflet ? 'none' : '';
       document.getElementById('nextBookletBtn').style.display = isLeaflet ? 'none' : '';
       if (!isLeaflet) loadDlSpread();
@@ -1488,75 +1558,68 @@
       box.addEventListener('pointerup', stop); box.addEventListener('pointercancel', stop);
     })();
 
-    // === 10. ПРОЧЕЕ РАЗНОЕ: ФИЗИКА МАЯТНИКА НА ЕЛОВОЙ ВЕТКЕ (МОЖНО ДЁРГАТЬ!) ===
-    (function initBranchOrnaments() {
-      const items = Array.from(document.querySelectorAll('#ornamentsRow .ornament-hang'));
-      const states = items.map((el, i) => ({
-        el,
-        angle: (i % 2 === 0 ? 1 : -1) * (1.8 + Math.random() * 1.5),
-        vel: 0,
-        pullY: 0,
-        pullVel: 0,
-        dragging: false,
-        startX: 0, startY: 0, moved: 0,
-        phase: Math.random() * Math.PI * 2
-      }));
+    // === 10. ПРОЧЕЕ РАЗНОЕ: ЛЕДЯНАЯ ВИТРИНА СО СКОЛЬЖЕНИЕМ И ИНЕРЦИЕЙ ===
+    (function initIceRink() {
+      const rink = document.getElementById('iceRink');
+      const belt = document.getElementById('iceBelt');
+      if (!rink || !belt) return;
 
-      states.forEach(s => {
-        s.el.addEventListener('mouseenter', () => {
-          if (!s.dragging) s.vel += (Math.random() < 0.5 ? -1 : 1) * 1.35;
-        });
+      let x = 0, vel = 0, dragging = false, lastX = 0, dragDist = 0;
 
-        s.el.addEventListener('pointerdown', e => {
-          s.dragging = true; s.moved = 0;
-          s.startX = e.clientX; s.startY = e.clientY;
-          s.vel = 0; s.pullVel = 0;
-          s.el.classList.add('tugging');
-          s.el.setPointerCapture(e.pointerId);
-        });
+      function minX() {
+        return Math.min(0, rink.clientWidth - belt.scrollWidth);
+      }
 
-        s.el.addEventListener('pointermove', e => {
-          if (!s.dragging) return;
-          const dx = e.clientX - s.startX, dy = e.clientY - s.startY;
-          s.moved = Math.hypot(dx, dy);
-          // Наклон при оттягивании вбок и лёгкое растяжение вниз (как живая ветка)
-          s.angle = Math.max(-34, Math.min(34, -dx * 0.24));
-          s.pullY = Math.max(-8, Math.min(28, dy * 0.26));
-        });
-
-        const release = () => {
-          if (!s.dragging) return;
-          s.dragging = false;
-          s.el.classList.remove('tugging');
-          if (s.moved < 7) {
-            s.vel += 2.6;
-            s.pullVel += 3.2;
-            openCardImg(s.el);
-          }
-        };
-        s.el.addEventListener('pointerup', release);
-        s.el.addEventListener('pointercancel', release);
+      rink.addEventListener('pointerdown', e => {
+        dragging = true; dragDist = 0; lastX = e.clientX; vel = 0;
+        rink.classList.add('dragging');
+        rink.setPointerCapture(e.pointerId);
       });
 
-      window.swingAllOrnaments = () => {
-        states.forEach((s, i) => {
-          s.vel += (i % 2 === 0 ? 1 : -1) * (3.2 + Math.random() * 2.2);
-          s.pullVel += 2.2;
+      rink.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        dragDist += Math.abs(dx);
+        x += dx;
+        vel = dx;
+      });
+
+      const release = () => {
+        if (!dragging) return;
+        dragging = false;
+        rink.classList.remove('dragging');
+      };
+      rink.addEventListener('pointerup', release);
+      rink.addEventListener('pointercancel', release);
+
+      belt.querySelectorAll('.ice-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (dragDist < 8) openCardImg(card);
         });
+      });
+
+      window.glideIce = impulse => {
+        const limit = minX();
+        if (impulse < 0 && x <= limit + 8) vel = 26;
+        else if (impulse > 0 && x >= -8) vel = -26;
+        else vel += impulse * 0.085;
       };
 
-      function tick(now) {
-        states.forEach(s => {
-          if (!s.dragging) {
-            // Мягкий маятник + лёгкий зимний ветерок
-            const breeze = Math.sin(now * 0.0014 + s.phase) * (blizzard ? 0.14 : 0.03);
-            s.vel = (s.vel - s.angle * 0.032 + breeze) * 0.955;
-            s.angle += s.vel;
-            s.pullVel = (s.pullVel - s.pullY * 0.16) * 0.8;
-            s.pullY += s.pullVel;
-          }
-          s.el.style.transform = `translateY(${s.pullY.toFixed(1)}px) rotate(${s.angle.toFixed(2)}deg)`;
-        });
+      function tick() {
+        const limit = minX();
+        if (!dragging) {
+          x += vel;
+          vel *= 0.945; // долгое, гладкое скольжение как по льду
+          if (Math.abs(vel) < 0.08) vel = 0;
+          if (x > 0) { x *= 0.82; vel *= 0.4; }
+          if (x < limit) { x = limit + (x - limit) * 0.82; vel *= 0.4; }
+        } else {
+          if (x > 50) x = 50;
+          if (x < limit - 50) x = limit - 50;
+        }
+        const skew = Math.max(-4.5, Math.min(4.5, -vel * 0.14));
+        belt.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
@@ -1584,7 +1647,7 @@
       const btn = document.getElementById('vibeBtn'), status = document.getElementById('vibeStatus');
       const remarks = [
         'собрано под запах мандаринов и треск гирлянды',
-        'идеальные кривые, ноль стресса и 100% вайба',
+        'идеальные кривые в CDR, чистые слои в PSD и 100% вайба',
         'Дед Мороз проверил вылеты — 2 мм на месте',
         'самый уютный вайбкодинг на этой стороне зимы'
       ];
@@ -1592,7 +1655,7 @@
       btn.addEventListener('click', () => {
         clicks++;
         const r = btn.getBoundingClientRect();
-        spawnFestiveBurst(r.left + r.width / 2, r.top, ['✦', '❄', '🎄', 'CMYK', '300 DPI', '{ }', 'BYN'], 24);
+        spawnFestiveBurst(r.left + r.width / 2, r.top, ['✦', '❄', '🎄', 'CMYK', 'PSD', 'CDR', '{ }', 'BYN'], 24);
         status.textContent = `праздничный вайб +${clicks * 100}% • ${remarks[(clicks - 1) % remarks.length]}`;
         status.style.color = '#fff0c7';
       });
